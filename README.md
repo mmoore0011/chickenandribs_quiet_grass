@@ -8,10 +8,16 @@
 
 If your course uses 3D grass (3DG, the StixGames grass that comes with
 OPCD) and your computer's fans roar while Unity is just sitting there,
-this is probably why. To show the wind moving, the grass asks Unity to
-redraw the Scene view every time the Scene view is drawn. So it never
-stops drawing, and your graphics card works flat out even when you aren't
-touching anything.
+this is probably why. The grass keeps its own animation clock running in
+the Scene view (the clock that moves the wind), and to do that it asks
+Unity to redraw the Scene view every time the Scene view is drawn. So it
+never stops drawing, and your graphics card works flat out even when you
+aren't touching anything.
+
+This happens for every active 3D grass object, whatever its material
+settings. Turning off **Use Global Wind**, or turning the wind down,
+doesn't stop it. That toggle only changes where the grass gets its wind
+from, not whether the clock keeps running.
 
 Quiet Grass puts those redraws on a timer: 4 a second by default, and none
 while you're in another program.
@@ -89,3 +95,4 @@ StixGames, and contains none of their files.
 ## Version history
 
 - **1.0.0** — First release.
+- **1.0.1** — README only: explains why turning off Use Global Wind doesn't stop the redraws.
