@@ -6,8 +6,9 @@
 
 ## Description
 
-If your course uses 3D grass (3DG, the StixGames grass that comes with
-OPCD) and your computer's fans roar while Unity is just sitting there,
+If your course uses 3D grass (3DG, StixGames' grass shader from the Unity
+Asset Store, which the OPCD community encourages course builders to buy)
+and your computer's fans roar while Unity is just sitting there,
 this is probably why. The grass keeps its own animation clock running in
 the Scene view (the clock that moves the wind), and to do that it asks
 Unity to redraw the Scene view every time the Scene view is drawn. So it
@@ -51,8 +52,8 @@ the downloaded file.
 **Option B — copy into your project**: copy `Editor/QuietGrass.cs` into
 any folder named **Editor** inside your Unity project's `Assets/` folder.
 
-The 3D grass itself isn't included. If your project doesn't have it, the
-tool does nothing.
+The 3D grass itself isn't included: buy it from the Unity Asset Store. If
+your project doesn't have it, the tool does nothing.
 
 ## Step-by-Step Instructions
 
